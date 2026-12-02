@@ -22,7 +22,7 @@ public class MenuActivity extends AppCompatActivity {
 
         userId = getIntent().getLongExtra(EXTRA_USER_ID, -1);
         username = getIntent().getStringExtra(EXTRA_USERNAME);
-        ((TextView) findViewById(R.id.tvWelcome)).setText("Bienvenue " + username + " 👋");
+        ((TextView) findViewById(R.id.tvWelcome)).setText("Bienvenue " + username );
 
         findViewById(R.id.btnEasy).setOnClickListener(v -> startGame(CardData.LEVEL_EASY));
         findViewById(R.id.btnMedium).setOnClickListener(v -> startGame(CardData.LEVEL_MEDIUM));

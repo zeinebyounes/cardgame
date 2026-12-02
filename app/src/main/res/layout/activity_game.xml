@@ -1,22 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="8dp">
+    android:background="#EDE9FE" android:orientation="vertical"
+    android:paddingBottom="20dp" android:paddingEnd="16dp"
+    android:paddingStart="16dp" android:paddingTop="48dp">
 
+    <!-- Barre d'infos : niveau / coups / temps -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:padding="8dp">
-        <TextView android:id="@+id/tvLevel" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:textSize="16sp" android:textStyle="bold" />
-        <TextView android:id="@+id/tvMoves" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:gravity="center" android:textSize="16sp" android:text="Coups : 0" />
-        <TextView android:id="@+id/tvTime" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:gravity="end" android:textSize="16sp" android:text="00:00" />
+        android:layout_marginBottom="16dp" android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp" android:layout_weight="1"
+            app:cardBackgroundColor="#FFC93C" app:cardCornerRadius="16dp"
+            app:cardElevation="0dp" app:strokeColor="#1B1B3A" app:strokeWidth="2dp">
+            <TextView android:id="@+id/tvLevel"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black" android:gravity="center"
+                android:paddingBottom="12dp" android:paddingTop="12dp"
+                android:textColor="#1B1B3A" android:textSize="16sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp" android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="#7ED6A8" app:cardCornerRadius="16dp"
+            app:cardElevation="0dp" app:strokeColor="#1B1B3A" app:strokeWidth="2dp">
+            <TextView android:id="@+id/tvMoves"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black" android:gravity="center"
+                android:paddingBottom="12dp" android:paddingTop="12dp"
+                android:text="Coups : 0" android:textColor="#1B1B3A" android:textSize="16sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginStart="5dp" android:layout_weight="1"
+            app:cardBackgroundColor="#FF7A9C" app:cardCornerRadius="16dp"
+            app:cardElevation="0dp" app:strokeColor="#1B1B3A" app:strokeWidth="2dp">
+            <TextView android:id="@+id/tvTime"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black" android:gravity="center"
+                android:paddingBottom="12dp" android:paddingTop="12dp"
+                android:text="00:00" android:textColor="#1B1B3A" android:textSize="16sp" />
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <GridLayout android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    </ScrollView>
+    <!-- Plateau de jeu -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="26dp"
+        app:cardElevation="0dp" app:strokeColor="#1B1B3A" app:strokeWidth="2dp">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:padding="10dp">
+            <GridLayout android:id="@+id/grid"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </ScrollView>
+    </com.google.android.material.card.MaterialCardView>
 
-    <Button android:id="@+id/btnRestart" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Recommencer" />
+    <Button android:id="@+id/btnRestart"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_marginTop="16dp" android:text="Recommencer"
+        android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="16sp"
+        app:backgroundTint="#1B1B3A" app:cornerRadius="18dp" />
 </LinearLayout>

@@ -1,25 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
+    android:background="#EDE9FE" android:orientation="vertical"
+    android:paddingBottom="20dp" android:paddingEnd="20dp"
+    android:paddingStart="20dp" android:paddingTop="56dp">
 
-    <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvTitle"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black" android:textColor="#1B1B3A"
+        android:textSize="32sp" />
 
-    <LinearLayout android:id="@+id/levelBar" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="8dp">
-        <Button android:id="@+id/btnL1" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="Facile" />
-        <Button android:id="@+id/btnL2" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="Moyen" />
-        <Button android:id="@+id/btnL3" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="Difficile" />
+    <!-- Filtre par niveau -->
+    <LinearLayout android:id="@+id/levelBar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnL1"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_marginEnd="5dp" android:layout_weight="1"
+            android:insetBottom="0dp" android:insetTop="0dp"
+            android:paddingEnd="4dp" android:paddingStart="4dp"
+            android:text="Facile" android:textAllCaps="false"
+            android:textColor="#1B1B3A" android:textSize="14sp"
+            app:backgroundTint="#7ED6A8" app:cornerRadius="16dp"
+            app:strokeColor="#1B1B3A" app:strokeWidth="2dp" />
+
+        <Button android:id="@+id/btnL2"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_marginEnd="5dp" android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:insetBottom="0dp" android:insetTop="0dp"
+            android:paddingEnd="4dp" android:paddingStart="4dp"
+            android:text="Moyen" android:textAllCaps="false"
+            android:textColor="#1B1B3A" android:textSize="14sp"
+            app:backgroundTint="#FFC93C" app:cornerRadius="16dp"
+            app:strokeColor="#1B1B3A" app:strokeWidth="2dp" />
+
+        <Button android:id="@+id/btnL3"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_marginStart="5dp" android:layout_weight="1"
+            android:insetBottom="0dp" android:insetTop="0dp"
+            android:paddingEnd="4dp" android:paddingStart="4dp"
+            android:text="Difficile" android:textAllCaps="false"
+            android:textColor="#1B1B3A" android:textSize="14sp"
+            app:backgroundTint="#FF7A9C" app:cornerRadius="16dp"
+            app:strokeColor="#1B1B3A" app:strokeWidth="2dp" />
     </LinearLayout>
 
-    <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:padding="24dp" android:text="Aucun score pour le moment."
-        android:visibility="gone" />
+    <!-- Liste des scores -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="26dp"
+        app:cardElevation="0dp" app:strokeColor="#1B1B3A" app:strokeWidth="2dp">
 
-    <ListView android:id="@+id/listScores" android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ListView android:id="@+id/listScores"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:clipToPadding="false" android:divider="#EDE9FE"
+                android:dividerHeight="1dp" android:padding="10dp" />
+
+            <TextView android:id="@+id/tvEmpty"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:gravity="center"
+                android:padding="24dp" android:text="Aucun score pour le moment."
+                android:textColor="#4A4A6A" android:textSize="16sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>
